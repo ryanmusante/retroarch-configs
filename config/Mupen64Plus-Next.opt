@@ -1,4 +1,4 @@
-# Mupen64Plus-Next.opt · N64 core options · 9 keys · angrylion + cxd4 software stack; GLideN64 / ParaLLEl-RDP force a GL / Vulkan driver over video_driver=metal, ParaLLEl-RSP needs JIT
+# Mupen64Plus-Next.opt · N64 core options · 9 keys · Angrylion + CXD4 software rendering; other RDP plugins require a compatible graphics context
 
 # === CPU ===
 mupen64plus-cpucore = "cached_interpreter"
@@ -16,5 +16,5 @@ mupen64plus-pak2 = "rumble"
 mupen64plus-pak3 = "rumble"
 mupen64plus-pak4 = "rumble"
 
-# === Framerate smoothing ===
+# === Frame duplication (also forced on by Angrylion) ===
 mupen64plus-FrameDuping = "True"

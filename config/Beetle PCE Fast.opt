@@ -1,4 +1,4 @@
-# Beetle PCE Fast.opt · PCE/TG-16 core options · 2 keys · CD-image precache stays off globally; enable per-game via pce_fast_cdimagecache
+# Beetle PCE Fast.opt · PCE/TG-16 core options · 2 keys · CD image cache is unassigned (core default off); test it per game if needed
 
 # === CD ===
 pce_fast_cdspeed = "2"
