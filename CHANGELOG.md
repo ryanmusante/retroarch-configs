@@ -1,3 +1,11 @@
+# Package revision 6 · 6 December 2026
+
+- Moved all seven `.cfg` files and seven `.opt` files directly into `config/` at the ZIP root. Each file is byte-identical to its revision 5 counterpart.
+- Updated the guide and README to show which files to select from the ZIP and where RetroArch looks for them on Apple TV. The installation example uses `config/Mesen.cfg` and `config/Mesen.opt`.
+- Rebuilt `SHA256SUMS` with the flat package paths. It covers the fourteen profiles, the guide, README, changelog and license.
+
+---
+
 # Package revision 5 · 6 December 2026
 
 Rebuilt the Apple TV core guide, kept configuration release v5.8 and packaged all seven pairs in their device folder layout. The configuration release remains 29 October 2026.
