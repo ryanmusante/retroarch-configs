@@ -1,3 +1,36 @@
+# Package revision 5 · 6 December 2026
+
+Rebuilt the Apple TV core guide, kept configuration release v5.8 and packaged all seven pairs in their device folder layout. The configuration release remains 29 October 2026.
+
+## Findings and fixes
+
+| Finding in the supplied package | Change in this revision |
+| --- | --- |
+| Flat source files had to be sorted into seven device folders by hand. “Under the configured root” could lead to `config/config/`. | Packaged a single `config/<core>/<core>.cfg` and `.opt` tree. The installation example names the directory displayed on the TV and shows the two exact final paths. |
+| The published guide said the placeholder had been excluded. The upload contained `config/.gitkeep` and AppleDouble transport files. | Omitted the placeholder and all 21 AppleDouble entries. Added checksums for every distributed file except the manifest itself. |
+| An unconditional upload could replace user settings, including a populated FBNeo options file. | Added a one-core trial, off-device backup, file-level merge, skip guidance for the comment-only file and a pre-launch readback check. |
+| The guide did not fully distinguish loading switches, folder options or the two active-file indicators. | Checked the 1.22.2 menu strings and loading code. Added the exact English directory label, the frontend merge order, options selection order, missing-key behavior and a per-game example. |
+| A simple relaunch could resume a save state. Generic rollback could replace newer in-game progress. | Added a native-save test from the game’s title screen and config-only rollback for files that were newly added, merged or replaced. |
+| Sega CD BRAM changes and N64 rumble paks could be mistaken for lost saves. | Documented the previous shared BRAM modes, reopening the core, cartridge versus Controller Pak saves and how to create game-specific memory-pak settings. |
+| N64 driver changes, CPU affinity, thread-count advice and frame duplication were presented too broadly. | Checked the tvOS build flags and core code. Documented plugin requirements, the forced Angrylion frame-duplication behavior and the two-thread setting without an unmeasured speed claim. |
+| Mesen’s CPU-saving estimate had no measurement. PCE caching was described as per-game only. | Replaced the estimate with an audible DMC check. Explained the cache’s scope, restart and memory cost. Added sprite-limit trade-offs, mGBA color-build requirements and CD/arcade startup checks. |
+| The frame-delay row classified one assignment as both changed and inherited. Overscale, audio latency and the SRAM timer lacked operational context. | Compared nine frontend keys with the pinned companion global file and frontend defaults. Explained the conditions for 14 changed assignments and eight matching assignments. Added a worked scale example and a one-game latency test. |
+| Product targets and historical issues appeared alongside diagnostic advice without sufficient context. | Identified the target frontend and source snapshots. Replaced title-specific performance recipes with repeatable on-device checks. The older Android CD and frame-delay reports remain historical context in the prior entries. |
+| Generic appendix titles, untagged pages and a historical archive hash made navigation and package verification harder. | Added a linked contents page, page-return links, core-specific bookmarks, tagged text/tables, expanded listings, primary sources and separate input and release integrity information. |
+
+The PCE second-instance report was filed for Android in 2019. The automatic frame-delay report was filed in 2022. The troubleshooting guide starts with the current files, firmware, media and active settings. [PCE CD report](https://github.com/libretro/beetle-pce-fast-libretro/issues/127) · [RetroArch frame-delay report](https://github.com/libretro/RetroArch/issues/14201)
+
+## Distribution checks
+
+- All 22 frontend and 18 core-option assignments match the attachment in their original sequence. Three `.opt` files have comment-only edits (Beetle PCE Fast, FinalBurn Neo, Mupen64Plus-Next). Eleven configuration files retain their input bytes. The MIT license is byte-identical.
+- The PDF listings were checked per filename and source order, including the empty FBNeo assignment list. Structure, link destinations, fonts and rendered page bounds were checked with PDF tools.
+- The final archive was extracted and its CRCs, paths, manifest and configuration assignments were verified. A local installation fixture also exercised readback, a truncated transfer, preserving custom files and rollback after newer save data appeared.
+- The audit used upstream definitions and package tests. Gameplay, file transfers and save persistence on physical Apple TV hardware were not tested.
+
+The entries below are preserved from the attachment. Earlier page counts, archive layouts and digests refer to their respective editions.
+
+---
+
 # Package revision 4 - 2026-12-06
 
 Restored complete configuration distribution; configuration release remains v5.8.
