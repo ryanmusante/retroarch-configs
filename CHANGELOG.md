@@ -1,3 +1,41 @@
+# Package revision 4 - 2026-12-06
+
+Restored complete configuration distribution; configuration release remains v5.8.
+
+- Restored all 14 original standalone configuration files at their original flat `config/` paths, byte-for-byte, including all source comments and formatting. Seven frontend overrides and seven core-option files; all 40 assignments unchanged.
+- Revised README and 11-page PDF to use the included files for deployment, distinguish the archive layout from the required per-core device folders, and retain the appendices for reference and recovery.
+- Retained the original license and full changelog. Omitted the stale `.gitkeep` placeholder; the companion global configuration remains separate.
+- Verified source byte equality, appendix assignments, PDF page bounds, bookmarks, link targets, dual-renderer output and ZIP integrity. No physical tvOS test performed.
+
+---
+
+# Documentation revision 3 - 2026-12-06
+
+Documentation-only refinement; configuration release remains v5.8.
+
+- Expanded to 11 pages: separated source provenance from verification and recovery, added a vector override-precedence diagram, cross-links to core listings and a larger appendix code typeface.
+- Added active configuration-directory verification, automatic override loading guidance, WebDAV port and a three-part acceptance test; clarified save-safe rollback and the zero-assignment FinalBurn Neo option file.
+- Rechecked Libretro override, overlay and iOS/tvOS documentation. Added original ZIP SHA-256 to PDF and PDF SHA-256 to README.
+- Preserved all 14 assignment listings, 40 values and original release history; license unchanged. The archive contains exactly four root files. No physical tvOS tests were performed.
+
+---
+
+# Documentation revision 2 - 2026-12-06
+
+Documentation-only packaging update; configuration release remains v5.8.
+
+- Expanded the PDF to 10 pages with three appendices containing all 14 source file listings and all 40 assignments in source order. No configuration values changed.
+- Revised deployment instructions for a four-file documentation-only archive; documented the need to recreate standalone configuration files or use the original source archive.
+- Added exact destination directories, backup and save-persistence guidance, PDF language and descriptive metadata, clickable contents and return navigation.
+- Condensed README; retained the original five-release changelog and MIT license. Omitted standalone configs and the stale `.gitkeep` placeholder from the documentation package.
+- Checked all appendix assignments against the original files, PDF navigation and page bounds; rendered all pages in MuPDF and Poppler. Physical tvOS testing was not performed.
+
+Original source commit: `f0ac1d8008a6fc033502b2447bbac92d340fa80e`.
+
+Original source ZIP SHA-256: `deb7e154fbda98bd9c9b0f3e7bd8f38864d1e8c940ca59059832a6cfb4e57d64`.
+
+---
+
 # 5.8 - 2026-10-29
 
   - v5.8: pin run_ahead_secondary_instance off in Beetle PCE Fast.cfg; cfg
