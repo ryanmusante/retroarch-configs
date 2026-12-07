@@ -1,198 +1,194 @@
-# Package revision 6 · 6 December 2026
+# Changelog
 
-- Moved all seven `.cfg` files and seven `.opt` files directly into `config/` at the ZIP root. Each file is byte-identical to its revision 5 counterpart.
-- Updated the guide and README to show which files to select from the ZIP and where RetroArch looks for them on Apple TV. The installation example uses `config/Mesen.cfg` and `config/Mesen.opt`.
-- Rebuilt `SHA256SUMS` with the flat package paths. It covers the fourteen profiles, the guide, README, changelog and license.
+This project uses major.minor configuration versions shared with the Apple TV companion. Numbered package and documentation revisions identify editions of the same configuration release. Each entry describes the files and checks for that edition. The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 
----
+## Unreleased
 
-# Package revision 5 · 6 December 2026
+## 5.8 (package revision 6) - 2026-12-06
 
-Rebuilt the Apple TV core guide, kept configuration release v5.8 and packaged all seven pairs in their device folder layout. The configuration release remains 29 October 2026.
+The ZIP contains **18 files**. It includes 14 configuration files for seven core profiles, plus `retroarch-configs-v5.8.pdf`, `README.md`, `CHANGELOG.md` and `LICENSE`. All 14 configuration files match revision 5 byte for byte, including its three comment edits. All 22 frontend and 18 core-option assignments match the original v5.8 upload in source order.
 
-## Findings and fixes
+### Changed
 
-| Finding in the supplied package | Change in this revision |
-| --- | --- |
-| Flat source files had to be sorted into seven device folders by hand. “Under the configured root” could lead to `config/config/`. | Packaged a single `config/<core>/<core>.cfg` and `.opt` tree. The installation example names the directory displayed on the TV and shows the two exact final paths. |
-| The published guide said the placeholder had been excluded. The upload contained `config/.gitkeep` and AppleDouble transport files. | Omitted the placeholder and all 21 AppleDouble entries. Added checksums for every distributed file except the manifest itself. |
-| An unconditional upload could replace user settings, including a populated FBNeo options file. | Added a one-core trial, off-device backup, file-level merge, skip guidance for the comment-only file and a pre-launch readback check. |
-| The guide did not fully distinguish loading switches, folder options or the two active-file indicators. | Checked the 1.22.2 menu strings and loading code. Added the exact English directory label, the frontend merge order, options selection order, missing-key behavior and a per-game example. |
-| A simple relaunch could resume a save state. Generic rollback could replace newer in-game progress. | Added a native-save test from the game’s title screen and config-only rollback for files that were newly added, merged or replaced. |
-| Sega CD BRAM changes and N64 rumble paks could be mistaken for lost saves. | Documented the previous shared BRAM modes, reopening the core, cartridge versus Controller Pak saves and how to create game-specific memory-pak settings. |
-| N64 driver changes, CPU affinity, thread-count advice and frame duplication were presented too broadly. | Checked the tvOS build flags and core code. Documented plugin requirements, the forced Angrylion frame-duplication behavior and the two-thread setting without an unmeasured speed claim. |
-| Mesen’s CPU-saving estimate had no measurement. PCE caching was described as per-game only. | Replaced the estimate with an audible DMC check. Explained the cache’s scope, restart and memory cost. Added sprite-limit trade-offs, mGBA color-build requirements and CD/arcade startup checks. |
-| The frame-delay row classified one assignment as both changed and inherited. Overscale, audio latency and the SRAM timer lacked operational context. | Compared nine frontend keys with the pinned companion global file and frontend defaults. Explained the conditions for 14 changed assignments and eight matching assignments. Added a worked scale example and a one-game latency test. |
-| Product targets and historical issues appeared alongside diagnostic advice without sufficient context. | Identified the target frontend and source snapshots. Replaced title-specific performance recipes with repeatable on-device checks. The older Android CD and frame-delay reports remain historical context in the prior entries. |
-| Generic appendix titles, untagged pages and a historical archive hash made navigation and package verification harder. | Added a linked contents page, page-return links, core-specific bookmarks, tagged text/tables, expanded listings, primary sources and separate input and release integrity information. |
+- Moved the seven `.cfg` and seven `.opt` files directly into the ZIP’s `config/` folder. RetroArch still loads each pair from its named core folder on the Apple TV.
+- Updated the guide and README with the exact Mesen source and destination paths. The README now puts backup and merging before transfer and gives the expected active filenames, option values and native-save result.
+- Clarified the guide’s pre-upload merge instructions and labeled the archive test as a check to run before extraction.
+- Updated package verification to use `zipinfo -t` for the file count and `unzip -t` for ZIP integrity. Page 12 of the guide shows how to compare a downloaded pair with the files sent to the TV.
+- Organized the changelog by release, ISO date and type of change.
 
-The PCE second-instance report was filed for Android in 2019. The automatic frame-delay report was filed in 2022. The troubleshooting guide starts with the current files, firmware, media and active settings. [PCE CD report](https://github.com/libretro/beetle-pce-fast-libretro/issues/127) · [RetroArch frame-delay report](https://github.com/libretro/RetroArch/issues/14201)
+### Removed
 
-## Distribution checks
+- Removed the standalone `SHA256SUMS` manifest from the ZIP.
 
-- All 22 frontend and 18 core-option assignments match the attachment in their original sequence. Three `.opt` files have comment-only edits (Beetle PCE Fast, FinalBurn Neo, Mupen64Plus-Next). Eleven configuration files retain their input bytes. The MIT license is byte-identical.
-- The PDF listings were checked per filename and source order, including the empty FBNeo assignment list. Structure, link destinations, fonts and rendered page bounds were checked with PDF tools.
-- The final archive was extracted and its CRCs, paths, manifest and configuration assignments were verified. A local installation fixture also exercised readback, a truncated transfer, preserving custom files and rollback after newer save data appeared.
-- The audit used upstream definitions and package tests. Gameplay, file transfers and save persistence on physical Apple TV hardware were not tested.
+### Fixed
 
-The entries below are preserved from the attachment. Earlier page counts, archive layouts and digests refer to their respective editions.
+- Corrected the Mesen per-game Underscale example for setups with a global scaling mode of 0. The guide shows how to preserve the explicit game override on reload and when to close content before editing a game options file.
+- Updated the pinned core-options lookup reference and corrected the provenance of the revision 4 input snapshot. Restored two details from the original v5.4 and v5.5 release notes.
+- Gave PDF links descriptive accessible names, corrected the tagged locations of the two scaling diagrams and connected table cells to their row and column headers.
 
----
+## 5.8 (package revision 5) - 2026-12-06
 
-# Package revision 4 - 2026-12-06
+Rebuilt the core guide for configuration release 5.8, originally released on 2026-10-29. All 40 assignment lines retained their original values and order. Eleven configuration files and the MIT license retained their input bytes.
 
-Restored complete configuration distribution; configuration release remains v5.8.
+### Added
 
-- Restored all 14 original standalone configuration files at their original flat `config/` paths, byte-for-byte, including all source comments and formatting. Seven frontend overrides and seven core-option files; all 40 assignments unchanged.
-- Revised README and 11-page PDF to use the included files for deployment, distinguish the archive layout from the required per-core device folders, and retain the appendices for reference and recovery.
-- Retained the original license and full changelog. Omitted the stale `.gitkeep` placeholder; the companion global configuration remains separate.
-- Verified source byte equality, appendix assignments, PDF page bounds, bookmarks, link targets, dual-renderer output and ZIP integrity. No physical tvOS test performed.
+- Added a SHA-256 manifest covering every other distributed file and distinguished the source archive’s digest from release verification.
+- Added a one-core installation trial, off-device backup, file-level merging and a readback check before launch. The guide explains how to preserve a populated FinalBurn Neo options file.
+- Added a native-save check from the game’s title screen and rollback steps for newly added, merged or replaced settings. The rollback procedure preserves newer game progress.
+- Added linked contents, page-return links, core-specific bookmarks, tagged text and tables, complete file listings and primary-source references.
 
----
+### Changed
 
-# Documentation revision 3 - 2026-12-06
+- Packaged each pair in `config/<core>/` to match the device layout used in this edition. The installation example identified the directory displayed on the TV and both final file paths.
+- Clarified comments in `Beetle PCE Fast.opt`, `FinalBurn Neo.opt` and `Mupen64Plus-Next.opt`.
+- Documented the RetroArch 1.22.2 directory and loading-switch labels, frontend override order, core-options selection order, missing-key behavior and both active-file indicators. Added a per-game example.
+- Explained how to restore earlier Sega CD shared BRAM settings and reopen the core. Documented cartridge saves, Controller Pak storage and per-game memory-pak selections on N64.
+- Replaced title-specific performance recipes with repeatable device checks. The guide identifies the target frontend and source snapshots. The PCE second-instance report concerned Android in 2019. The automatic frame-delay report dates to 2022. [PCE CD report](https://github.com/libretro/beetle-pce-fast-libretro/issues/127) · [Frame-delay report](https://github.com/libretro/RetroArch/issues/14201)
 
-Documentation-only refinement; configuration release remains v5.8.
+### Removed
 
-- Expanded to 11 pages: separated source provenance from verification and recovery, added a vector override-precedence diagram, cross-links to core listings and a larger appendix code typeface.
-- Added active configuration-directory verification, automatic override loading guidance, WebDAV port and a three-part acceptance test; clarified save-safe rollback and the zero-assignment FinalBurn Neo option file.
-- Rechecked Libretro override, overlay and iOS/tvOS documentation. Added original ZIP SHA-256 to PDF and PDF SHA-256 to README.
-- Preserved all 14 assignment listings, 40 values and original release history; license unchanged. The archive contains exactly four root files. No physical tvOS tests were performed.
+- Removed `config/.gitkeep` and all 21 AppleDouble metadata entries from the supplied archive.
 
----
+### Fixed
 
-# Documentation revision 2 - 2026-12-06
+- Corrected the N64 plugin and threading guidance using the tvOS build flags and core code. Explained forced frame duplication with Angrylion and distinguished the two-thread setting from CPU affinity.
+- Replaced the unmeasured Mesen CPU-saving estimate with an audible DMC test. Corrected PCE image-cache scope and documented restart and memory costs, sprite-limit trade-offs, mGBA color-build requirements and CD/arcade startup checks.
+- Corrected the automatic frame-delay classification. Of 22 assignments across nine frontend keys, 14 change the documented companion baseline and eight match it. Added a worked integer-scaling example, audio-latency and SaveRAM timer details, and a one-game latency test.
 
-Documentation-only packaging update; configuration release remains v5.8.
+**Verification.** Checked archive paths, CRCs, manifest entries and configuration assignments after extraction. Compared PDF listings by filename and source order, including the zero-assignment FBNeo options file. Checked PDF structure, links, fonts and rendered page bounds. A local installation test exercised readback, truncated transfers, custom-file preservation and rollback with newer save data. The audit covered package behavior and upstream definitions. Physical Apple TV gameplay, transfers and save persistence were untested.
 
-- Expanded the PDF to 10 pages with three appendices containing all 14 source file listings and all 40 assignments in source order. No configuration values changed.
-- Revised deployment instructions for a four-file documentation-only archive; documented the need to recreate standalone configuration files or use the original source archive.
-- Added exact destination directories, backup and save-persistence guidance, PDF language and descriptive metadata, clickable contents and return navigation.
-- Condensed README; retained the original five-release changelog and MIT license. Omitted standalone configs and the stale `.gitkeep` placeholder from the documentation package.
-- Checked all appendix assignments against the original files, PDF navigation and page bounds; rendered all pages in MuPDF and Poppler. Physical tvOS testing was not performed.
+## 5.8 (package revision 4) - 2026-12-06
 
-Original source commit: `f0ac1d8008a6fc033502b2447bbac92d340fa80e`.
+### Added
 
-Original source ZIP SHA-256: `deb7e154fbda98bd9c9b0f3e7bd8f38864d1e8c940ca59059832a6cfb4e57d64`.
+- Restored all 14 standalone configuration files at their original flat `config/` paths. All seven frontend overrides and seven core-options files matched the original bytes, including comments, formatting and all 40 assignments.
 
----
+### Changed
 
-# 5.8 - 2026-10-29
+- Revised the README and 11-page PDF to cover deployment from the flat archive to per-core device folders. Retained the appendices for reference and recovery, the original license and the full changelog. The companion global configuration remained a separate download.
 
-  - v5.8: pin run_ahead_secondary_instance off in Beetle PCE Fast.cfg; cfg
-    22 keys (8 drift-guards), opt 18.
-  - config/.gitkeep: remove it from git; v5.5 and v5.7 recorded the removal
-    but left the file tracked.
-  - README.md: core table, guard count and override table carry the PCE
-    guard; File roles lists saves, not input; badge 5.7 -> 5.8.
-  - config/*.cfg: header and paired stamps v5.7 -> v5.8.
-  - CHANGELOG.md: trim v5.3 per 5-release retention; keep v5.4-v5.8; put a
-    v5.4 path in backticks, where GitHub hid a placeholder.
+### Removed
 
+- Omitted `config/.gitkeep` from the release ZIP. The later repository snapshot contained the same 18 files plus the placeholder and 21 AppleDouble metadata files. Revision 5 removed these extra entries from that snapshot.
 
-# 5.7 - 2026-09-28
+**Verification.** Checked source bytes, appendix assignments, page bounds, bookmarks, link targets, rendering in two PDF engines and ZIP integrity. Physical tvOS testing was outside the audit.
 
-  - v5.7: audit release. No key added, removed, or revalued; cfg 21,
-    opt 18. Lockstep with companion retroarch-appletv4k v5.7.
-  - config/Mupen64Plus-Next.cfg: video_frame_delay_auto now precedes
-    video_threaded, the retroarch.cfg order; section marker follows.
-    Values unchanged.
-  - config/FinalBurn Neo.cfg, config/FinalBurn Neo.opt: header reads
-    Neo Geo/Arcade like the other multi-system headers; key lines
-    unchanged.
-  - config/.gitkeep: deleted; config/ holds the 14 files.
-  - README.md: Quick Start steps wrapped to the prose width. Badge 5.6 ->
-    5.7.
-  - Verified: 18 .opt keys and values against each core's
-    libretro_core_options.h; Mupen labels RDP Plugin = Angrylion, CPU
-    Core = Cached Interpreter; Overclocking values and defaults;
-    extensions and firmware against libretro-core-info; all 14 files load
-    through libretro-common config_file.c as the listed keys, and merged
-    over retroarch.cfg 14 keys flip and 7 keep the inherited value, as
-    the override table states; beetle-pce-fast-libretro#127 open,
-    RetroArch #14201 closed.
-  - config/*.cfg: header + paired stamps v5.6 -> v5.7; other bodies
-    unchanged.
-  - config/*.opt: 6 byte-identical to v5.6.
-  - Companion v5.7: retroarch.cfg header + paired stamps, header target
-    (tvOS 27, RetroArch v1.22.x); 74 keys unchanged; README Start
-    Directory label, segacd/ File Extensions, hotkey bind labels,
-    Troubleshooting links, security wording, App Store floor tvOS 11.
-  - CHANGELOG.md: trim v5.2 per 5-release retention; retained entries are
-    now v5.3-v5.7.
+## 5.8 (documentation revision 3) - 2026-12-06
 
+### Added
 
-# 5.6 - 2026-09-26
+- Added a vector override-precedence diagram, links to core listings, active configuration-directory checks, automatic override loading instructions, the WebDAV port and a three-part acceptance test.
+- Added the original ZIP’s SHA-256 to the PDF and the PDF’s SHA-256 to the README. Rechecked Libretro’s override, overlay and iOS/tvOS documentation.
 
-  - v5.6: deep-scan release. No key added, removed, or revalued; cfg 21,
-    opt 18. Lockstep with companion retroarch-appletv4k v5.6.
-  - README.md: badge 5.5 -> 5.6; every claim re-verified, no content
-    change.
-  - Verified: supported extensions and firmware names of all 7 cores
-    against libretro-core-info; Reset Core Options sits under Manage Core
-    Options (menu_displaylist.c @v1.22.2); integer scaling 0 / 1 / 2 =
-    Underscale / Overscale / Smart; all README links resolve;
-    beetle-pce-fast-libretro#127 open.
-  - config/*.cfg: header + paired stamps v5.5 -> v5.6; bodies unchanged.
-  - config/*.opt: byte-identical to v5.5.
-  - Companion v5.6: retroarch.cfg header + paired stamps; 74 keys
-    unchanged; README foreground / VLAN server note, Tuning
-    vrr_runloop_enable wording, cache-purge timing, tvOS controller
-    limits, fbneo/neogeo.zip.
-  - CHANGELOG.md: trim v5.1 per 5-release retention; retained entries are
-    now v5.2-v5.6.
+### Changed
 
+- Expanded the guide to 11 pages, separated source provenance from verification and recovery, and enlarged the appendix code type. Clarified rollback that preserves save data and the zero-assignment FinalBurn Neo options file.
 
-# 5.5 - 2026-09-26
+The documentation ZIP contained four root files and retained the license, release history, all 14 listings and all 40 values. No physical tvOS test was recorded.
 
-  - v5.5: currency release against upstream core sources and tvOS 27. No
-    key added, removed, or revalued; cfg 21, opt 18. Lockstep with
-    companion retroarch-appletv4k v5.5.
-  - README.md: intro target tvOS 26 -> 27; Quick Start step 3 shows the
-    Mupen RDP Plugin value label Angrylion (as displayed, like Cached
-    Interpreter); Core table Mupen row - GLideN64 and ParaLLEl-RDP force a
-    GL / Vulkan driver in place of the companion's metal driver
-    (driver_switch_enable, default on) and ParaLLEl-RSP needs JIT,
-    replacing "inactive under metal"; Beetle row - the second-instance
-    mode hangs loading CD images. Badge 5.4 -> 5.5.
-  - config/Mupen64Plus-Next.opt: header note corrected likewise; key lines
-    byte-identical.
-  - config/.gitkeep: removed; config/ holds all 14 files.
-  - Verified: all 18 .opt keys and values in each core's upstream
-    libretro_core_options.h; 7 library_name strings match the directory
-    names; tvos-arm64 Mupen build has HAVE_THR_AL, LLE and no DYNAREC
-    (cached_interpreter default); HW-render driver forcing in
-    video_driver.c @v1.22.2; beetle-pce-fast-libretro#127 open, RetroArch
-    #14201 closed.
-  - config/*.cfg: header + paired stamps v5.4 -> v5.5; bodies unchanged.
-  - config/*.opt: other 6 byte-identical to v5.4.
-  - Companion v5.5: retroarch.cfg header + paired stamps, target tvOS 27;
-    74 keys unchanged; README lockout-recovery row, exact Online Updater
-    labels, 8BitDo mode D, Guest-Dr-Venom dropped.
-  - CHANGELOG.md: trim v5.0 per 5-release retention; retained entries are
-    now v5.1-v5.5.
+## 5.8 (documentation revision 2) - 2026-12-06
 
+### Added
 
-# 5.4 - 2026-09-05
+- Expanded the guide to 10 pages with three appendices reproducing all 14 file listings and 40 assignments in source order.
+- Added exact device paths, backup and save-persistence checks, PDF language and descriptive metadata, linked contents and return navigation.
 
-  - v5.4: completeness release - additions only. No key added, removed, or
-    revalued; cfg 21, opt 18. Lockstep with companion retroarch-appletv4k
-    v5.4.
-  - README.md: Quick Start step 3 checks the loaded .opt values (Mupen RDP
-    Plugin = angrylion, CPU Core = Cached Interpreter); Cores intro links
-    retroarch-appletv4k#systems for folders, extensions and BIOS names;
-    Configuration notes per-core .opt loading relies on
-    `global_core_options = "false"` (RetroArch default, unset globally);
-    Per-Game Overrides gains the `config/<core>/<game>.opt` path and the
-    removal entries (Remove Game Options, Remove Core Overrides, Reset Core
-    Options). Badge 5.3 -> 5.4.
-  - Verified: game-specific options path = `config/<library_name>/<content
-    basename>.opt` (runloop.c @v1.22.2); DEFAULT_GLOBAL_CORE_OPTIONS false;
-    menu labels and Mupen option labels against msg_hash_us.h and
-    libretro_core_options.h.
-  - config/*.cfg: header + paired stamps v5.3 -> v5.4; bodies unchanged.
-  - config/*.opt: byte-identical to v5.3.
-  - Companion v5.4: retroarch.cfg header + paired stamps only; 74 keys
-    unchanged.
-  - CHANGELOG.md: trim v4.6 per 5-release retention; retained entries are
-    now v5.0-v5.4.
+### Changed
+
+- Condensed the README and documented how to recreate the standalone files or obtain them from the original source archive. Retained the original five-release changelog and MIT license.
+
+### Removed
+
+- Omitted the standalone configuration files and stale `.gitkeep` from this four-file documentation edition.
+
+**Verification.** Checked appendix assignments, PDF navigation and page bounds, and rendered the pages in MuPDF and Poppler. Physical tvOS testing was outside the audit.
+
+**Source commit** `f0ac1d8008a6fc033502b2447bbac92d340fa80e`
+
+**Source ZIP SHA-256** `deb7e154fbda98bd9c9b0f3e7bd8f38864d1e8c940ca59059832a6cfb4e57d64`
+
+## 5.8 - 2026-10-29
+
+### Changed
+
+- Pinned `run_ahead_secondary_instance` off in `Beetle PCE Fast.cfg`. Frontend assignments rose to 22, including eight that pin inherited values. Core-option assignments totaled 18.
+- Updated the README’s core table, override table and inherited-value count for the PCE setting. Corrected the file-roles description to identify saves. Updated the README badge and frontend file headers and pairing references from v5.7 to v5.8.
+
+### Removed
+
+- Recorded removal of the tracked `config/.gitkeep` placeholder. The v5.5 and v5.7 entries had previously reported its removal.
+- Trimmed v5.3 from the five-release history, retaining v5.4–v5.8.
+
+### Fixed
+
+- Formatted a path in the v5.4 entry as inline code so its placeholder displays on GitHub.
+
+## 5.7 - 2026-09-28
+
+Audit release paired with companion v5.7. The profiles retained 21 frontend and 18 core-option assignments with the same values.
+
+### Changed
+
+- Moved `video_frame_delay_auto` before `video_threaded` in `Mupen64Plus-Next.cfg` to follow the global file order. Moved the section marker accordingly.
+- Updated the FinalBurn Neo file headers to identify Neo Geo/Arcade, wrapped README Quick Start lines and updated the badge, frontend headers and pairing references to v5.7. Six option files matched v5.6 byte for byte.
+- The companion updated configuration headers, README start-directory and Sega CD extension guidance, hotkey labels, security wording and the tvOS 11 App Store minimum. Its 74 settings retained their values.
+
+### Removed
+
+- Recorded removal of `config/.gitkeep` from the 14-file configuration folder. The v5.8 entry documents the later tracked-file correction.
+- Trimmed v5.2 from the retained history, leaving v5.3–v5.7.
+
+**Verification.** Checked all 18 core options, the Mupen menu labels for Angrylion and Cached Interpreter, clock choices and defaults, extensions and firmware against upstream definitions and core information. All 14 files parsed with libretro-common. Against the documented global baseline, 14 frontend assignments changed values and seven matched inherited values. At the time of the audit, Beetle PCE Fast issue #127 was open and RetroArch issue #14201 was closed.
+
+## 5.6 - 2026-09-26
+
+Audit release paired with companion v5.6. The 21 frontend and 18 core-option assignments retained their values.
+
+### Changed
+
+- Updated the README badge, rechecked its claims and advanced frontend file headers and pairing references to v5.6. The frontend file bodies and all option-file bytes matched v5.5.
+- The companion updated only the headers of its 74-setting global configuration. Its README covered foreground and VLAN access, the wording for VRR and the runloop in the Tuning section, cache-purge timing, `fbneo/neogeo.zip` and the tvOS controller limit.
+
+### Removed
+
+- Trimmed v5.1 from the retained history, leaving v5.2–v5.6.
+
+**Verification.** Checked core-info extensions and firmware, the Reset Core Options menu location, integer scaling modes 0/1/2 (Underscale/Overscale/Smart) and README links against the v1.22.2 sources and documentation. Beetle PCE Fast issue #127 was open during this audit.
+
+## 5.5 - 2026-09-26
+
+Audit release paired with companion v5.5. The 21 frontend and 18 core-option assignments retained their values.
+
+### Changed
+
+- Updated the README’s target from tvOS 26 to tvOS 27 and its badge to v5.5. Quick Start used the displayed Mupen menu label Angrylion alongside Cached Interpreter.
+- Corrected the Mupen driver notes. GLideN64 and ParaLLEl-RDP request GL and Vulkan respectively on the companion’s Metal setup. The frontend can switch drivers when `driver_switch_enable` is enabled, the default. ParaLLEl-RSP requires JIT. Updated the matching comment in `Mupen64Plus-Next.opt`.
+- Documented the reported PCE CD-loading problem with second-instance run-ahead. Updated frontend headers and pairing references to v5.5. The other six option files matched v5.4 byte for byte.
+- The companion updated only its global configuration header. Its README covered lockout recovery, exact Online Updater labels, 8BitDo mode D, and the App Store minimum of tvOS 11. The companion README dropped Guest-Dr-Venom.
+
+### Removed
+
+- Recorded removal of `config/.gitkeep` from the 14-file configuration folder. The v5.8 entry records a later correction.
+- Trimmed v5.0 from the retained history, leaving v5.1–v5.5.
+
+**Verification.** Checked all 18 option definitions and seven core library names. The tvOS arm64 Mupen build enabled threaded Angrylion (`HAVE_THR_AL`) and low-level emulation, used Cached Interpreter by default and omitted DYNAREC. Checked hardware-renderer driver selection in `video_driver.c` for RetroArch v1.22.2. At the time, Beetle PCE Fast issue #127 was open and RetroArch issue #14201 was closed.
+
+## 5.4 - 2026-09-05
+
+Documentation additions paired with companion v5.4. The 21 frontend and 18 core-option assignments retained their values.
+
+### Added
+
+- Added a Quick Start check for the loaded Mupen64Plus-Next options. The expected RDP plugin is Angrylion and the CPU core is Cached Interpreter.
+- Linked the companion systems list for ROM folders, extensions and BIOS names. Documented per-core loading with `global_core_options = "false"`, the RetroArch default when unset.
+- Added the per-game options path `config/<core>/<game>.opt` and instructions for Remove Game Options, Remove Core Overrides and Reset Core Options.
+
+### Changed
+
+- Updated the README badge, frontend headers and pairing references to v5.4. Frontend file bodies matched the previous release. All option files matched v5.3 byte for byte. The companion updated its configuration header and pairing references while retaining all 74 global settings.
+
+### Removed
+
+- Trimmed v4.6 from the retained history, leaving v5.0–v5.4.
+
+**Verification.** Checked the game-specific options path `config/<library_name>/<content basename>.opt` in `runloop.c` and `DEFAULT_GLOBAL_CORE_OPTIONS` in RetroArch v1.22.2. Confirmed the three removal and reset menu labels against `msg_hash_us.h`.
