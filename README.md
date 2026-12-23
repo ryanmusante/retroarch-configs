@@ -1,269 +1,233 @@
 # RetroArch core configurations for Apple TV 4K
 
-**[Open the 15-page guide](retroarch-configs-v5.8.pdf)** · [Install one profile](#install-one-profile) · [Core profiles](#core-profiles) · [Recovery](#recovery) · [Changelog](CHANGELOG.md)
+Seven RetroArch core profiles for the Apple TV 4K (3rd generation). Each profile changes a few settings for one emulator core, such as picture scaling, run-ahead, sprite limits or the way games are saved.
 
-Profile v5.8 · Guide revised 16 December 2026
+**[Read the guide (PDF, 28 pages)](retroarch-configs-v5.8.pdf)** · [Install](#install-one-profile) · [Core profiles](#core-profiles) · [Troubleshooting](#troubleshooting) · [Roll back](#roll-back) · [Changelog](CHANGELOG.md)
 
-These seven profiles adjust graphics, timing, audio and saves on the third-generation Apple TV 4K. The companion [retroarch-appletv4k v5.8](https://github.com/ryanmusante/retroarch-appletv4k) supplies the optional global `retroarch.cfg` and setup guide.
+Profiles v5.8 · Guide revised December 22, 2026
 
-**When using both projects,** back up the TV, install the companion’s global file, fully quit and relaunch RetroArch, then test Mesen. Skip `Mesen.opt` if keeping shared options. Keep the two project folders separate. If you keep your own global file, [check which settings the profiles inherit](#optional-global-configuration).
+The settings, menu names and file paths were checked against the source code of RetroArch 1.22.2 and of each core. They were not tested on a physical Apple TV. Check picture, sound, controls and saves on your own device before you rely on a profile.
 
-**[high]** The 14 files contain 22 frontend assignments (`.cfg`) across nine settings and 18 core options (`.opt`). Menu labels follow the English [RetroArch 1.22.2 source](#sources). The guide targets [tvOS 27](https://support.apple.com/en-us/150146).
+## What is included
 
-**[medium]** Each profile requires its matching core. Check **Load Core** on the TV. The published code and local file checks cannot establish how a specific game will perform on your device. This review did not include a physical Apple TV.
-
-[Run-ahead availability](#when-run-ahead-is-unavailable) · [Verify the files](#integrity)
-
-> **Back up first.** tvOS can reclaim RetroArch’s cache, including saves and states, without warning. Keep a tested copy off the TV. Use only a trusted local network for file transfers.
-
-## Two worked examples
-
-| If you notice | Check first | PDF page |
-| --- | --- | --- |
-| A Mesen game has the expected scaling but sprite flicker returns. | [Trace the folder and game overrides](#mesen-example), then identify the one active options file. | 14 |
-| A Sega CD game appears to have lost progress. | [Match the backup memory filenames](#sega-cd-save-filenames) to the original mode, region and cartridge size before saving. | 15 |
-
-## Install one profile
-
-Use a familiar NES game with native saves. Choose a title and content folder that have no custom overrides or options. [Verify the downloaded files](#integrity) before merging or uploading anything.
-
-### Protect the current setup
-
-1. **Connect privately.** Keep RetroArch in the foreground. On a computer, open the displayed browser address or use [WebDAV](https://docs.libretro.com/guides/install-ios/#tvos) at `http://<Apple-TV-address>:8080`. Keep these unencrypted services off the public internet.
-2. **Protect open games.** Copy any needed `.state.auto` to the computer before closing. The companion enables automatic state saving, so closing can replace that file. Save progress in a spare in-game slot. If no safe slot is available, preserve the existing save off-device first. Choose **Quick Menu → Close Content** and wait for writes to finish.
-3. **Check paths.** Confirm Mesen is installed. Under **Settings → Directory**, record **Configuration files**, **Save Files** and **Save States**. Here `<Config>` means the displayed **Configuration files** path.
-4. **Back up.** Copy `retroarch.cfg`, any shared `retroarch-core-options.cfg`, core, folder and game settings, saves and states to a private folder. Preserve paths, verify the copies and record which destinations were absent. A personal configuration may include [credentials and tokens](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L1594-L1609).
-
-### Choose the global settings
-
-**Keeping your current global file?** Skip to [Transfer the Mesen files](#transfer-the-mesen-files).
-
-**Installing the companion?** Record the [three loading switches](#set-the-loading-switches) first. The companion omits all three keys. The [1.22.2 defaults](https://github.com/libretro/RetroArch/blob/v1.22.2/config.def.h#L910-L914) enable overrides and game-specific options and disable shared mode. If you use a custom `core_options_path`, preserve the [shared file at that path](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L1206-L1236).
-
-Copy Favorites and History first. The supplied global profile limits each list to ten entries and disables cloud sync. Turn off **Settings → Configuration → Save Configuration on Quit** so the running session cannot overwrite the upload. Follow the [global installation steps](https://github.com/ryanmusante/retroarch-appletv4k#install) to upload `retroarch.cfg`. Download it again and compare it byte for byte. Fully quit and relaunch before using **Save Current Configuration**. Check XMB, Gray Dark, **L3 + R3** and the three directory paths. Back up any newly selected destinations. Restore the switches you intend to keep and save the configuration with content closed before opening any game.
-
-### Transfer the Mesen files
-
-**If you use shared core options,** decide whether to switch before uploading. [Use Global Core Options File](https://github.com/libretro/RetroArch/blob/v1.22.2/intl/msg_hash_us.h#L4828-L4834) affects every core. Turning it off can activate existing per-core files for other systems. To keep shared options, confirm the switch is on, transfer and compare only `Mesen.cfg`, and skip the `Mesen.opt` checks below. Game and folder options can still take priority when enabled.
-
-With content closed, create the named core folder if needed. The project’s `config/` holds all seven pairs side by side. Check the destinations for the files you selected before transferring anything.
-
-| File in the project | Destination on Apple TV |
+| Path | Contents |
 | --- | --- |
-| `config/Mesen.cfg` | `<Config>/Mesen/Mesen.cfg` |
-| `config/Mesen.opt` | `<Config>/Mesen/Mesen.opt` |
+| `config/` | 14 files for seven cores, with 40 assignments. Each `.cfg` file changes how RetroArch runs games with one core. Each `.opt` file sets options inside the core. |
+| [`retroarch-configs-v5.8.pdf`](retroarch-configs-v5.8.pdf) | The full guide: installation, file order, every setting, tuning, recovery and sources. |
+| [`CHANGELOG.md`](CHANGELOG.md), [`LICENSE`](LICENSE) | Version history and the MIT License. |
 
-If a destination exists, merge the desired settings into a working copy, one line per key. Keep unrelated values and any preferences you want from shared options. Transfer each file separately.
+The companion project, [retroarch-appletv4k](https://github.com/ryanmusante/retroarch-appletv4k), supplies a global `retroarch.cfg` and a setup guide. It is optional.
 
-> **Check the exact remote name.** The [browser uploader](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.m#L206-L221) can create `Mesen (1).opt` beside the original. RetroArch still looks for `Mesen.opt` in per-core mode. After backing up, use [WebDAV](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/GCDWebDAVServer/GCDWebDAVServer.m#L213-L252) to replace the intended file. Download each file you transferred from its exact destination and [compare the copies](#compare-before-launch) before opening a game.
+## Requirements
 
-For **FinalBurn Neo**, install only the `.cfg`. Keep any existing options file. The supplied `FinalBurn Neo.opt` contains only a comment. Its presence can prevent [initialization from shared options](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L1195-L1236).
+- Apple TV 4K (3rd generation), [model A2737 or A2843](https://support.apple.com/en-us/101605), with [tvOS 27](https://support.apple.com/en-us/106336). The 4th-generation model A3593 is not covered.
+- [RetroArch 1.22.2](https://apps.apple.com/us/app/retroarch/id6499539433?platform=tv) from the App Store. It contains all seven cores, which change only when the app is updated.
+- A gamepad.
+- A computer on the same trusted network, with a web browser or a WebDAV client.
+- For the file checks, a command line with `unzip`, `sha256sum` and `cmp`. The commands work in fish and bash.
 
-### Set the loading switches
+## Check the download
 
-Under **Settings → Configuration**, record the previous values before applying this trial. The table assumes the **full pair**. If you kept shared options and installed only `Mesen.cfg`, enable the first switch and leave the other two unchanged. If the switches are hidden, enable **Settings → User Interface → Show Advanced Settings**.
+On the repository page, choose **Code → Download ZIP**. Test the archive before you extract it. For a good archive, the last line starts with `No errors detected`. If your download has another name, use that name.
 
-| Configuration switch | Trial value | Why it matters |
-| --- | --- | --- |
-| Load Override Files Automatically | On | Applies the frontend override when content opens. |
-| Use Global Core Options File | Off | Uses a per-core base options file. |
-| Load Content-Specific Core Options Automatically | On | Enables game and folder lookup and exposes **Manage Core Options** at the top level in 1.22.2. |
-
-The companion disables saving on exit. To retain intentional global changes, use **Main Menu → Configuration File → Save Current Configuration** with content closed and the intended global file active.
-
-### Compare before launch
-
-Download the files you transferred from the TV into a new, empty folder. This example uses `~/Downloads/ra-readback/`. An older download with the same name can give a misleading match. Run the check from the project folder. If you merged settings, first confirm that the working copies contain the intended assignments. Compare against the exact copies you uploaded. The following examples use fish and `cmp` from GNU Diffutils on Linux.
-
-```fish
-cmp config/Mesen.cfg ~/Downloads/ra-readback/Mesen.cfg
-and cmp config/Mesen.opt ~/Downloads/ra-readback/Mesen.opt
-and echo 'Both Mesen files match'
+```bash
+unzip -t retroarch-configs-main.zip
 ```
 
-For the full pair, stop if the confirmation is missing. For `Mesen.cfg` alone, run just the first line, then `echo $status`. Only a result of `0` confirms a match. If a check fails, verify filenames, paths and transfer completion before launching. After a game closes, RetroArch may rewrite the options file. Check effective values in the menu after use.
+After you extract it, run this in the folder that contains this README. Expect 15 lines that end in `OK`.
 
-**Nintendo 64 example (page 12).** For a separate trial with Mupen64Plus-Next, download both files from `<Config>/Mupen64Plus-Next/`. Start with a fresh local comparison folder. Use the same checks as for Mesen.
-
-```fish
-cmp config/Mupen64Plus-Next.cfg ~/Downloads/ra-readback/Mupen64Plus-Next.cfg
-and cmp config/Mupen64Plus-Next.opt ~/Downloads/ra-readback/Mupen64Plus-Next.opt
-and echo "Both files match."
+```bash
+grep -E '^[0-9a-f]{64} ' README.md | sha256sum --check
 ```
 
-Look for `Both files match.` If the message is missing, recheck the transfer before opening the game. If you kept shared options, compare only the `.cfg` as above.
-
-### Verify on Apple TV
-
-Load the test game with Mesen. Page 8 covers the full pair. If you kept shared options, skip the `Mesen.opt` check and leave content-specific loading as it was.
-
-| Check | Expected result |
-| --- | --- |
-| **Quick Menu → Overrides → Active Override File** | `Mesen.cfg`. A more specific override may appear if the test folder or game has its own file. |
-| **Quick Menu → Core Options → Manage Core Options → Active Options File** | `Mesen.opt`. In **Core Options**, **Remove sprite limit** is enabled and **Reduce popping on DMC channel** is disabled. If the management menu is missing, recheck the third switch above and return to the top level with content loaded. |
-| **Quick Menu → Latency → Run-Ahead** | With the companion, expect **Single Instance Mode** and two frames. This shows the requested mode. [Check support](#when-run-ahead-is-unavailable) and test offline. Turn off **Hide Run-Ahead Warnings** while the mode is active. Restore the warning setting before disabling the mode. |
-| Native save | Save to a spare in-game slot and use **Close Content**. Temporarily turn off **Settings → Saving → Auto Load State** if enabled. Start the same game and core [without resuming a state](#test-a-native-save), then load the slot from the title screen. Restore the previous setting. |
-
-Check a familiar scene for cropped edges, skipped animation and audio crackle. Use the frame-advance test on page 7 to assess the game’s internal delay. Record the game, core build and results before installing another profile.
-
-## Core profiles
-
-Use the exact core name, including case and spaces. Transfer `config/<core>.cfg` to `<Config>/<core>/`. Add `config/<core>.opt` to that folder only if you use per-core options and the file contains settings. If you keep shared options, transfer only the `.cfg` for each core. Always skip the comment-only `FinalBurn Neo.opt`.
-
-The standard FinalBurn Neo core uses the name below. Subset and debug builds can report different names. Pages 10–12 reproduce all 40 assignments in file order.
-
-| Core name | Primary systems in this guide | Frontend assignments | Core-option assignments | PDF page |
-| --- | --- | ---: | ---: | ---: |
-| Beetle PCE Fast | PC Engine, TurboGrafx-16 and CD | 3 | 2 | p. 10 |
-| FinalBurn Neo | Neo Geo and arcade, including CPS-1/2/3 | 3 | 0 | p. 10 |
-| Genesis Plus GX | Genesis / Mega Drive, Sega CD, Master System | 2 | 3 | p. 10 |
-| Mesen | NES and Famicom | 2 | 2 | p. 11 |
-| mGBA | Game Boy, Game Boy Color and Game Boy Advance | 2 | 1 | p. 11 |
-| Snes9x | Super NES and Super Famicom | 2 | 1 | p. 11 |
-| Mupen64Plus-Next | Nintendo 64 | 8 | 9 | p. 12 |
-| **Total** | **7 pairs** | **22** | **18** | pp. 10–12 |
-
-### When run-ahead is unavailable
-
-RetroArch 1.22.2 normally [checks for deterministic save states](https://github.com/libretro/RetroArch/blob/v1.22.2/core_info.c#L2863-L2877) before showing the [run-ahead controls](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_displaylist.c#L10663-L10714). The [Libretro metadata](https://github.com/libretro/libretro-core-info/tree/949b1ff9db5ff6790e78c874c6a16dbe5cf3bb21) lists deterministic support for the six 2D cores. [Mupen64Plus-Next](https://github.com/libretro/libretro-core-info/blob/949b1ff9db5ff6790e78c874c6a16dbe5cf3bb21/mupen64plus_next_libretro.info#L21-L22) lists serialized states. Seeing **Run-Ahead Unavailable** with Nintendo 64 is consistent with that distinction. Keep run-ahead off for this profile.
-
-Check **Main Menu → Information → Core Information** on your installed build. Enable [**Settings → User Interface → Show Advanced Settings**](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_setting.c#L16533-L16570). In 1.22.2, the [warning switch](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_displaylist.c#L10663-L10694) appears only after you select a run-ahead or preemptive frames mode. For a supported 2D core, compare a familiar scene with run-ahead off before accepting the two frames inherited from the companion. Page 7 explains [Libretro’s frame-advance test](https://docs.libretro.com/guides/runahead/). If the first movement appears after one advance, leave run-ahead off.
-
-## How settings interact
-
-**Beetle PCE Fast.** The [media guide](https://docs.libretro.com/library/beetle_pce_fast/) uses shorter names for CD speed and sprite limits. Keep the keys on page 10. The [core’s option definitions](https://github.com/libretro/beetle-pce-fast-libretro/blob/2e08e70fdb558ad865b738d48ffab5b03c4716e7/libretro_core_options.h#L588-L634) use `pce_fast_cdspeed` (default 1×) and [`pce_fast_nospritelimit`](https://github.com/libretro/beetle-pce-fast-libretro/blob/2e08e70fdb558ad865b738d48ffab5b03c4716e7/libretro_core_options.h#L764-L776) (default disabled). This profile requests 2× and removes the limit. It leaves CD image caching unset.
-
-- **Frontend overrides.** RetroArch starts with the global configuration and applies core, content-folder and game overrides in that order. Later files replace only matching keys. The active filename alone cannot identify every contributing file. Keep frontend keys in `.cfg` and core options in `.opt`. Controller remaps and shader presets use separate save actions.
-- **One options file.** With the trial switches above, RetroArch checks for a game `.opt`, then a folder `.opt`, then the core `.opt`. A short game file can drop other choices because missing keys normally use core defaults. Turning off content-specific loading bypasses game and folder files. A missing core file can be initialized from shared options.
-- **Avoid name collisions.** Core, folder and game settings share one directory per core. Under Mesen, `Original/Example.nes`, `Patched/Example.nes` and a content directory named `Example` can all resolve to [`Example.cfg`](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L4612-L4635) and [`Example.opt`](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L1083-L1180). Check which games use a file before editing or removing it. Give new test copies distinct filenames before first launch. Preserve existing save names and paths.
-- **One-game scaling.** Close content and back up the existing game override. For `Example.nes`, create or edit `<Config>/Mesen/Example.cfg` with `video_scale_integer_scaling = "0"`. With integer scaling enabled, reload and check **Settings → Video → Scaling → Integer Scale Scaling → Underscale**. Saving overrides from the menu can omit a value that matches the global setting. Retain the explicit line in a backup.
-- **One-game options.** Back up the settings first. With the intended values active, use **Quick Menu → Core Options → Manage Core Options → Save Game Options** for a new exception. Confirm `Example.opt`, then change the desired value. Edit existing game options in the menu. Close content before editing files externally to avoid overwriting changes on close.
-
-<a id="mesen-example"></a>
-
-### Trace a Mesen settings conflict
-
-Consider `Library/Example.nes` with integer scaling enabled and the [trial switches](#set-the-loading-switches). The three files below are in `<Config>/Mesen/`.
-
-| Frontend file | What it changes | Result so far |
-| --- | --- | --- |
-| `Mesen.cfg` | Requests Overscale and enables run-ahead. | Overscale, run-ahead on |
-| `Library.cfg` | Disables run-ahead. | Overscale, run-ahead off |
-| `Example.cfg` | Chooses Underscale. | Underscale, run-ahead off |
-
-Now check **Active Options File**. If `Example.opt` contains only the DMC reduction setting, **Remove sprite limit** returns to [Mesen’s disabled default](https://github.com/libretro/Mesen/blob/db07fcfce64cb09e95b4c61bff39d94c457eeddb/Libretro/libretro_core_options.h#L212-L224). Back up the file and set both preferences in that game’s options. A second game in `Library` without its own files should still use Overscale with run-ahead off.
-
-### Optional global configuration
-
-The [Apple TV guide](https://github.com/ryanmusante/retroarch-appletv4k) covers global setup, supported media and firmware. Its v5.8 baseline enables Metal and integer scaling. Run-ahead starts off with two frames specified, secondary instance off, preemptive frames off and warnings hidden. Page 6 lists all nine distinct frontend keys.
-
-| Effect on the 22 frontend assignments | Count | Detail |
-| --- | ---: | --- |
-| Change an explicit global value | 8 | Six 2D profiles request run-ahead. Nintendo 64 disables automatic frame delay and changes the periodic SaveRAM interval from 300 seconds to 0. |
-| Add a key absent from the global file | 6 | Each 2D profile adds `video_scale_integer_scaling = "1"` for overscale. RetroArch 1.22.2 [defaults to 0](https://github.com/libretro/RetroArch/blob/v1.22.2/config.def.h#L532) for underscale. |
-| Repeat a global value | 8 | Nintendo 64 repeats six values. Beetle PCE Fast keeps the second instance off. FinalBurn Neo keeps rewind off. |
-
-With that default, **14 assignments change a value** and eight repeat it. Custom setups can differ. The 18 emulator options use a separate store.
-
-## Recovery
-
-### Test a native save
-
-1. With content closed, record **Auto Load State** and switch it off. Start the original file through **Load Content**. A [playlist entry can request a state separately](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L4310-L4367).
-2. If a scene resumes, check `savestate_auto_load` in the global file and active overrides. [Loading overrides rereads the saved configuration](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L4727-L4740). A temporary menu change can revert.
-3. If needed, preserve the game’s states off-device. With content closed, move only that game’s states out of the active folder temporarily. Leave the native save in place. Start again and load the slot from the game’s own menu.
-4. After the test, close content. Keep any new automatic state separately before restoring older files and the prior Auto Load State preference.
-
-### Common problems
-
-| Symptom | First action |
-| --- | --- |
-| Unexpected file or settings | Check the exact active directory and filename, hidden `.txt` suffixes, nested folders, loading switches and game or folder exceptions. |
-| PC Engine CD fails to start | Confirm the selected CD BIOS, usually `syscard3.pce`, and referenced tracks. Test 1× CD speed and disabled run-ahead separately. |
-| FinalBurn Neo reports missing data | Match the archive to the installed core’s DAT. A split clone needs its parent. For Neo Geo, check `<System/BIOS>/fbneo/neogeo.zip`. |
-| Sega CD saves appear missing | Preserve old and current files. Check the [BRAM mode and cart size](#sega-cd-save-filenames) before writing a new save. |
-| Nintendo 64 title needs a Controller Pak | The profile uses rumble on all ports. Set the relevant player to **memory** in the game options, then reload the game. Save to a spare slot, close content and [test the Pak save](#test-a-native-save) from the game’s own menu. Check Cached Interpreter, Angrylion and CXD4. The periodic SaveRAM interval is 0, so close content normally and copy important progress off the TV. |
-
-For one new game exception, the **Remove Game Overrides** or **Remove Game Options** menu action deletes the associated file. Back up first. To restore an older custom file, close content before copying it back. **Reset Core Options** loads core defaults and cannot recover a custom file.
-
-To roll back one core, copy any needed automatic state before closing content. After closing, keep a separate copy of the latest saves and settings. Move only newly installed files out of the active folder. Restore pre-install copies of merged or replaced files, then restore global switches you changed. Keep newer progress and unrelated settings. After a cache purge, recover missing files from your external backup and repeat the save test on page 8.
-
-### Sega CD save filenames
-
-Genesis Plus GX uses [different filenames](https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro.c#L1380-L1497) for shared and per-game memory. Both BRAM options in this profile request **Per-Game**. Cartridge size is unspecified. The first two examples use a US disc named `Example.cue` and the [default 4 Mbit cartridge](https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro_core_options.h#L165-L211).
-
-| Memory | Shared file | Per-game file |
-| --- | --- | --- |
-| Internal system BRAM | `scd_U.brm` for Per-BIOS | `Example.brm` |
-| 4 Mbit backup cartridge | `4Mbit_cart.brm` for Per-Cart | `Example_4Mbit_cart.brm` |
-| 2 Mbit backup cartridge | `2Mbit_cart.brm` for Per-Cart | `Example_2Mbit_cart.brm` |
-
-Shared system memory uses `scd_E.brm` for Europe and `scd_J.brm` for Japan. Cartridge names follow size. A shared file can hold progress from multiple games.
-
-**When to copy the files.** Genesis Plus GX [checks for changed, formatted BRAM](https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro.c#L1135-L1183) when [unloading the game](https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro.c#L3702-L3743). The companion’s 300-second SaveRAM timer cannot confirm a `.brm` write. If the game is open, preserve any needed automatic state and existing `.brm` files first. Use **Close Content**, wait for writes to finish and back up the whole save folder separately.
-
-Restore the previous BRAM modes and cartridge size, then restart the core. Open the original launch file through **Load Content** and [test the native save](#test-a-native-save) before writing anything new.
-
-## Integrity
-
-The project contains **18 files**. The PDF, README, changelog and license sit beside `config/`, which contains seven `.cfg` and seven `.opt` files. Before extracting a ZIP, replace `archive.zip` with the actual download name.
-
-```fish
-unzip -t "archive.zip"
-```
-
-A successful archive test checks stored CRCs. From the folder containing this README, use fish and GNU Coreutils on Linux to verify the 14 shipped profile files and the PDF before merging settings. Expect 15 successful checks. Stop if a file fails or if the list is incomplete. These hashes detect differences from the supplied list. They cannot establish the origin of an archive.
-
-```fish
-set -l checks (string match --regex '^[0-9a-f]{64}  .+$' < README.md)
-test (count $checks) -eq 15
-and printf '%s\n' $checks | sha256sum --check --strict -
-```
+The checksums show whether a file differs from this list. They do not show who made the archive.
 
 <details>
-<summary>SHA-256 for the 14 profile files and revised guide</summary>
+<summary>SHA-256 checksums for the 14 profile files and the guide</summary>
 
 ```text
-b5ed55a59f0104f55f742b9f041a83f05225af485ff3f79f6b21d671dbd1da6a  config/Beetle PCE Fast.cfg
-b203cebd5ae41283b011688fbc9d1df861da38f429175b80c1089f6f981f24b7  config/Beetle PCE Fast.opt
-f5d9b6a830a930895657212ea1f4be610cea9dd723da98f7b947ed116bcf7184  config/FinalBurn Neo.cfg
-2fe36676892e4d52d383308e90b4d95dcbd664199a86cc378099aeec26244fb7  config/FinalBurn Neo.opt
-fed551610729ac217e84f453b0dfb7c9af96bb415611ad591301f96de541a548  config/Genesis Plus GX.cfg
-62d5fc8956c8697e6bd053e2bf87e48271bba25a1384a7fb4b9118829dde1203  config/Genesis Plus GX.opt
-d575bb86fb1fe25741950cf9f2a83a7db84813d5d6d0a933c603507f002a013e  config/Mesen.cfg
-9d16644bd48ad643c5aacf064532a5728c3b1cdddaa0ee7ad7616f18262fdd83  config/Mesen.opt
-a2326f4fb647af41a192dd6738cb4d123280e47223f95aa3adaed3e3c940b877  config/Mupen64Plus-Next.cfg
-f425b8090c2e3e129bf66f9ca22077073716e86acb9c292ff0423b22556bd986  config/Mupen64Plus-Next.opt
-6b32ba5de09969a52da858e2952e802634e0ad52e80c4a1047af4bcb10051c73  config/Snes9x.cfg
-0a934d9165002ec9cb24abacc53b1a2ed78b4cf90843ea91845e8621c95bb126  config/Snes9x.opt
-2d44814d370e1c5ff9f241317dbb3f71e462d7aecc07c2dde97c6fb3ffb4b3ef  config/mGBA.cfg
-88bd42359c00646b76082da8a1e82e6b46bb38440ce2aa40891c8ae385feffce  config/mGBA.opt
-ad701debc6ce33ad8e9b1f1ec4e676d654a8d2deca7c91b3e19601644882f9c2  retroarch-configs-v5.8.pdf
+bf6277a0da3dc66094e4034dae45797c5566f26039a05b4502f932fbbc0e0c4c  config/Beetle PCE Fast.cfg
+95a9b7494d8a4a0e26e46e7e4e95d9018245d6b5421de30e4c72675e782f5ef8  config/Beetle PCE Fast.opt
+ec1a11d90f2d8ed615abf4b87369a2f2810641a673f61132d9439e63b4f697d4  config/FinalBurn Neo.cfg
+076be11a3dd25536459f851fbfd1f39efedda26e3b09deb57641cceb2ee24d1f  config/FinalBurn Neo.opt
+1ac93cda124d96ed474560b918f69fd69003ecdbf9d7a5b3f2bd49dc54cea865  config/Genesis Plus GX.cfg
+f149c660144a2b18dd837c3b0ae96cc2cedf85a4824315655160670d73247714  config/Genesis Plus GX.opt
+3c1bea6413c1cf6fe286bd1ebf9ec439f20c88fe570ed42a971ca95c96e18404  config/Mesen.cfg
+2b5dd3bb6d5d51f337f874a14b3b0b9ae3cef2ec5dcb21f942c5f2a1aeacd325  config/Mesen.opt
+e4b5d8f697d5ba48cbdc4514f1a144a71c28619bd6cb104fc52f02c78c0dcb56  config/Mupen64Plus-Next.cfg
+04e49b526c781ccf728deb92f43de4e4ad82177d890e07e5ed549b5bce6b8018  config/Mupen64Plus-Next.opt
+067ea11f21d03f6fa7114e6f9811ac6743ae9a6ff9cbecd0c99d2b3aa635928f  config/Snes9x.cfg
+b6f75e325c3e3d5b0378844c53ee52f17d420873cc1b244fd356f1ddea0d47f9  config/Snes9x.opt
+fe457516496cec600171b6c1ce8c02ca1b5d92d909f74b71af3bd619206d61a2  config/mGBA.cfg
+d0b3266db5d635a6b2c38ecb7e9dbbf1a10be04343852c6eb0edd2d4c0feb07e  config/mGBA.opt
+30d7cb6e5ee29b2e530cea930947cda825ec85c3337a6114cd69c0f3cbd7e2c4  retroarch-configs-v5.8.pdf
 ```
 
 </details>
 
-All 14 configuration files match [the audited Git snapshot](https://github.com/ryanmusante/retroarch-configs/tree/fe7435986755a6187afca264f6d896368aa5f636/config) byte for byte. All 40 assignments match the [original v5.8 configuration snapshot](https://github.com/ryanmusante/retroarch-configs/tree/f0ac1d8008a6fc033502b2447bbac92d340fa80e/config) in source order. Three option files received comment edits. The [changelog](CHANGELOG.md) distinguishes historical archive hashes from these file checks.
+## Settings the profiles inherit
+
+The profiles work with your own `retroarch.cfg` or with the companion’s. They depend on three global settings:
+
+| Setting | Companion v5.8 | RetroArch 1.22.2 default | Effect on the profiles |
+| --- | --- | --- | --- |
+| `video_scale_integer` | `true` | `false` | Overscale does nothing until **Settings → Video → Scaling → Integer Scale** is on. |
+| `run_ahead_frames` | `2` | `1` | The number of frames that the six 2D profiles run ahead. |
+| `run_ahead_secondary_instance` | `false` | `true` | With the default, every 2D profile except Beetle PCE Fast asks for **Second Instance Mode**, which cannot start on Apple TV. |
+
+If you keep your own file, turn **Integer Scale** on. For each 2D core except Beetle PCE Fast, also add `run_ahead_secondary_instance = "false"` to the profile’s `.cfg` file.
+
+## Install one profile
+
+Start with Mesen and one NES game that you know well. Choose a game with in-game saves and without settings of its own. The steps are the same for the other cores.
+
+> [!WARNING]
+> tvOS can delete RetroArch’s files, including saves and states, [without warning](https://docs.libretro.com/guides/install-ios/#tvos). RetroArch’s browser page (port 80) and WebDAV service (port 8080) have no password and no encryption. Use a trusted home network, do not forward the ports, and quit RetroArch when you finish.
+
+### 1. Back up
+
+1. Open RetroArch and keep it on the screen. At launch it shows a message with its address. You can also find the address under **Main Menu → Information → Network Information**. Connect a WebDAV client to `http://<Apple TV address>:8080`. RetroArch’s own folder appears as `/`.
+2. If a game is open, save in a spare in-game slot. If there is none, first press the TV button once, open RetroArch again and copy the game’s `.srm` file, which RetroArch writes when it leaves the screen. Copy any `.state.auto` file you still need, because closing the game can replace it. Then choose **Quick Menu → Close Content**.
+3. Choose **Main Menu → Configuration File → Save Current Configuration**. RetroArch does not write settings to the file as you change them.
+4. Copy `/config/`, `/saves/`, `/states/` and `/playlists/` to a private folder on the computer. A saved `retroarch.cfg` can contain [passwords and tokens](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L1594-L1609).
+
+The browser page can also transfer files, but not whole folders. It never replaces a file. It stores a second `Mesen.cfg` as `Mesen (1).cfg`, which RetroArch ignores.
+
+To use the companion’s global file, [install it](https://github.com/ryanmusante/retroarch-appletv4k#install) now. It replaces your whole global configuration, turns Cloud Sync off and keeps at most ten numbered states for each game. Read [what to protect](https://github.com/ryanmusante/retroarch-appletv4k#back-up) first. To keep one shared options file, turn **Use Global Core Options File** on again. Then save the configuration once before you open a game. When a game closes, RetroArch restores only the settings that the global file lists, so without this step Overscale can stay active in a Nintendo 64 game.
+
+### 2. Choose which files to copy
+
+| Your core options today | Copy | Loading switches |
+| --- | --- | --- |
+| One file for each core (the default) | `Mesen.cfg` and `Mesen.opt` | Set all three as in step 3. |
+| One shared `retroarch-core-options.cfg` that you want to keep | `Mesen.cfg` only | Turn **Load Override Files Automatically** on. Leave the other two as they are. |
+
+For FinalBurn Neo, copy only `FinalBurn Neo.cfg`. The `.opt` file holds no options, and RetroArch does not [import your shared options](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L1195-L1236) while it exists.
+
+> [!IMPORTANT]
+> `Genesis Plus GX.opt` moves Sega CD saves from shared files to one file per game. `Mupen64Plus-Next.opt` puts a Rumble Pak in every controller. Games then do not find earlier Sega CD or Controller Pak saves. These stay on disk and return when you restore the previous option. Read [Troubleshooting](#troubleshooting) before you install these two.
+
+### 3. Set the loading switches
+
+With no game open, go to **Settings → Configuration**. Write down the current values, because you need them to roll back. Then set the switches:
+
+| Switch | Value |
+| --- | --- |
+| Load Override Files Automatically | On |
+| Use Global Core Options File | Off |
+| Load Content-Specific Core Options Automatically | On |
+
+Then choose **Main Menu → Configuration File → Save Current Configuration**. RetroArch [reads the saved file again](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L4729-L4738) when it applies an override, so an unsaved change is lost when a game starts.
+
+### 4. Copy the files
+
+1. Create `/config/Mesen/` on the Apple TV if it does not exist.
+2. If `Mesen.cfg` or `Mesen.opt` already exists there, work on a copy of it. If it already contains one of the settings, change that line. Add only the settings that are missing, because RetroArch uses the first line for a setting and ignores later ones.
+3. Upload the files to `/config/Mesen/Mesen.cfg` and `/config/Mesen/Mesen.opt`.
+
+RetroArch’s own menus show `/config/` as `~/Library/Caches/RetroArch/config`. If **Settings → Directory → Configuration files** shows another folder, use that one for the two files.
+
+### 5. Compare before you play
+
+Download both files into a new, empty folder, here `~/Downloads/ra-readback/`. Run this in the project folder:
+
+```bash
+cmp "config/Mesen.cfg" ~/Downloads/ra-readback/"Mesen.cfg" &&
+cmp "config/Mesen.opt" ~/Downloads/ra-readback/"Mesen.opt" &&
+echo "Both files match."
+```
+
+Continue only if you see `Both files match.` For another core, replace `Mesen` in all four places and keep the quotation marks. If you merged settings, compare with your merged copies. If you copied only the `.cfg` file, run `cmp` for that file alone; no output means that the files are equal.
+
+RetroArch rewrites `Mesen.opt` when the game first closes. After that, check the values in the menu instead.
+
+### 6. Check the profile on the Apple TV
+
+Choose **Main Menu → Load Core**, select **Nintendo - NES / Famicom (Mesen)** and open the game with **Load Content**. A profile applies only while the game runs in its core. The app also contains other NES cores, and a playlist entry opens the core that is stored with it.
+
+| Check | Expected result |
+| --- | --- |
+| **Quick Menu → Overrides → Active Override File** | `Mesen.cfg` |
+| **Quick Menu → Core Options → Manage Core Options → Active Options File** | `Mesen.opt` |
+| **Core Options → Video → Remove sprite limit** | ON |
+| **Core Options → Audio → Reduce popping on DMC channel** | OFF |
+| **Quick Menu → Latency** | **Single Instance Mode** and 2 frames with the companion. With your own file, the mode and number that you set there. |
+
+If you kept one shared options file, skip the three rows about core options.
+
+> [!CAUTION]
+> Some cores, among them Mesen and Snes9x, keep the in-game save inside a save state. If you load an older state, the older save returns, and **Close Content** writes it over the newer file. The companion’s file prevents this. With your own file, first turn on **Settings → Saving → Don’t Overwrite SaveRAM on Loading Save State** and save the configuration.
+
+Then test an in-game save. RetroArch does not save the configuration while a profile is active, so close the game first.
+
+1. With no game open, turn **Settings → Saving → Auto Load State** off if it is on, and choose **Save Current Configuration**.
+2. Open the game with **Load Content**. Save in a spare slot in the game and choose **Quick Menu → Close Content**.
+3. Open the game again with **Load Content** and load the slot from the game’s own menu.
+4. Close the game, return **Auto Load State** to its earlier value and save the configuration again.
+
+## Core profiles
+
+Name each folder exactly as in the first column. **Load Core** shows a longer name, with the core name in parentheses.
+
+| Core and folder name | Systems | `.cfg` settings | `.opt` options | What the options do |
+| --- | --- | ---: | ---: | --- |
+| Beetle PCE Fast | PC Engine, TurboGrafx-16 and CD | 3 | 2 | CD speed 2x, no sprite limit |
+| FinalBurn Neo | Neo Geo and arcade, including CPS-1/2/3 | 3 | 0 | None. Copy only the `.cfg` file. |
+| Genesis Plus GX | Genesis / Mega Drive, Sega CD, Master System | 2 | 3 | No sprite limit, one Sega CD save file per game |
+| Mesen | NES and Famicom | 2 | 2 | No sprite limit, unfiltered DMC sound |
+| mGBA | Game Boy, Game Boy Color, Game Boy Advance | 2 | 1 | Color correction for the system of each game |
+| Snes9x | Super NES and Super Famicom | 2 | 1 | Less sprite flicker |
+| Mupen64Plus-Next | Nintendo 64 | 8 | 9 | Interpreter and software rendering, rumble on every controller |
+| **Total** | | **22** | **18** | |
+
+All six 2D profiles turn run-ahead on and select Overscale. The Nintendo 64 profile keeps run-ahead off, because the core does not support it, and turns the periodic writing of saves off. The guide lists every value and the default of every core option.
+
+RetroArch reads the global, core, folder and game `.cfg` files in that order. A later file replaces only the settings that it contains. Core options come from one file only: the game’s, else the folder’s, else the core’s.
+
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| **Active Override File** shows N/A | Check which core is running. Close the game. Turn on **Load Override Files Automatically** and save the configuration. Check the folder and file names. |
+| **Manage Core Options** is missing | Close the game. Turn on **Load Content-Specific Core Options Automatically**, save the configuration and open the game again. |
+| A changed setting returns to its old value | Close the game before you change it, and choose **Save Current Configuration**. RetroArch does not save the configuration while a profile is active. |
+| Sprites flicker again in one Mesen game | A game or folder `.opt` replaces `Mesen.opt` completely. Close the game, then set both Mesen options in that file. |
+| The game continues in the middle of a scene | A save state was loaded, so the in-game save is still untested. Close the game. Turn **Auto Load State** off, save the configuration and start the game with **Load Content**. |
+| An in-game save is missing | Do not save again. Each core has its own save folder, so progress from another core does not appear. A game in an archive has another name if you open it with **Load Archive** instead of **Browse Archive** or a playlist. |
+| Sega CD saves have disappeared | Do not save or format memory. The shared files, such as `scd_U.brm` and `4Mbit_cart.brm`, are still in `/saves/Genesis Plus GX/`. Set **CD System BRAM** and **CD Backup Cart BRAM** back to **Per-BIOS** and **Per-Cart**, close the game and open it again. **Restart** does not apply these options. Genesis Plus GX writes these files only when you close a game. |
+| A Nintendo 64 game finds no Controller Pak | Choose **Save Game Options**, set **Core Options → Pak/Controller Options → Player 1 Pak** to **memory**, close the game and open it again. Earlier Pak data is still in the game’s `.srm` file. |
+| Nintendo 64 progress is lost after a crash | The profile turns periodic saves off. After you save in a game, use **Close Content**. To keep the timer, change the line to `autosave_interval = "300"`. |
+| **[Run-Ahead Unavailable]** | Expected for Nintendo 64. The other six cores support run-ahead. |
+| RetroArch reports that Run-Ahead has been disabled | A save state failed. RetroArch keeps run-ahead off until you close the game. Open the game again. If the message returns, close the game and add `run_ahead_enabled = "false"` to its own file, such as `/config/Mesen/Example.cfg`. Do not use **Save Game Overrides**, because it leaves out values that equal the global file. |
+
+## Update from an earlier version
+
+The settings have changed once since version 5.4. Version 5.8 added `run_ahead_secondary_instance = "false"` to `Beetle PCE Fast.cfg`. Add that line if your copy does not have it. The other files differ only in comments and line order, so you do not need to copy them again. Do not replace an installed `.opt` file, because it also holds the options that you have changed since.
+
+## Roll back
+
+1. Copy any `.state.auto` file you need, then choose **Quick Menu → Close Content**.
+2. Copy the current saves and the core’s folder to a separate place on the computer.
+3. Remove the files that you installed from `/config/<core>/` and put back any files that they replaced. Also remove `.opt` files that you saved for single games while the profile was installed, because they hold its options.
+4. Quit RetroArch from the tvOS app switcher and open it again.
+5. The loading switches affect every core. If no other profile stays installed, set them to their earlier values and save the configuration.
+
+Keep saves that you made after the installation.
+
+To return from the companion’s global file to your own, close the game and replace `/config/retroarch.cfg` with your backup copy over WebDAV. If you want your earlier Favorites and History back, also copy `content_favorites.lpl` and `content_history.lpl` to `/playlists/builtin/` now. Quit RetroArch and open it again before you change or save anything. Until then the app still uses the companion’s settings, and saving would write them over the restored file.
+
+Without `Genesis Plus GX.opt` the core reads the shared Sega CD files again. Progress made with the profile stays in files named after each game, such as `Example.brm`. To use it again, set **CD System BRAM** and **CD Backup Cart BRAM** to **Per-Game**, close the game and open it again.
+
+After tvOS deletes RetroArch’s files, the menu can still look normal, because RetroArch restores the global configuration that it last saved. Profiles, saves and states are not part of that copy. Restore them from your backup.
 
 ## Sources
 
-These code links pin the versions used for this guide. The Libretro guides and Apple listing can change. The 1.22.2 code documents menu conditions and file selection. The run-ahead guide dates to 2020. Use it for the frame-count method and the pinned code for runtime behavior.
+Checked on December 22, 2026. The guide lists every source with its address. Some of Libretro’s pages give option names and defaults that differ from the source code. The guide lists the differences and follows the code. The core links point to versions from November and December 2026. The names, values and defaults used here are the same in the older cores of the app.
 
-| Subject | Primary references |
-| --- | --- |
-| Apple TV transfer and cache | [Apple TV app listing](https://apps.apple.com/us/app/retroarch/id6499539433?platform=tv) · [tvOS transfer, cache and JIT](https://docs.libretro.com/guides/install-ios/#tvos) |
-| Global setup and project files | [Companion v5.8 global file](https://github.com/ryanmusante/retroarch-appletv4k/blob/73b0b231ef6ec2d3ee5059d01d77e2ccd9c7beb2/retroarch.cfg) · [Configuration project](https://github.com/ryanmusante/retroarch-configs) |
-| File scope, configuration and menus | [Overrides and file precedence](https://docs.libretro.com/guides/overrides/) · [Core-option lookup in 1.22.2](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L1083-L1240) · [Frontend keys and override loading](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c) · [RetroArch 1.22.2 defaults](https://github.com/libretro/RetroArch/blob/v1.22.2/config.def.h) · [English menu labels in 1.22.2](https://github.com/libretro/RetroArch/blob/v1.22.2/intl/msg_hash_us.h) |
-| Menu checks | [Manage Core Options visibility](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_displaylist.c#L14196-L14209) · [Active options with content loaded](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_displaylist.c#L1442-L1468) · [Active override filename](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/cbs/menu_cbs_get_value.c#L160-L175) |
-| File names and writing | [Core, folder and game paths](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L4612-L4724) · [Override writer](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L5766-L5847) · [Create game options](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L4978-L5033) |
-| Run-ahead checks | [Menu conditions](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_displaylist.c#L10663-L10694) · [Runtime conditions](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L7381-L7405) · [Save-state failure handling](https://github.com/libretro/RetroArch/blob/v1.22.2/runahead.c#L1153-L1176) |
-| Latency and shaders | [Run-ahead and frame advance](https://docs.libretro.com/guides/runahead/) · [Shader presets and scope](https://docs.libretro.com/guides/shaders/) · [Slang and supported video drivers](https://docs.libretro.com/shader/introduction/) |
-| PC Engine | [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro/blob/2e08e70fdb558ad865b738d48ffab5b03c4716e7/libretro_core_options.h) · [PC Engine CD firmware and media](https://docs.libretro.com/library/beetle_pce_fast/) |
-| Arcade and Neo Geo | [FinalBurn Neo](https://github.com/libretro/FBNeo/blob/74126b8545b2ac860b42d50f970828dca43e6444/src/burner/libretro/README.md) · [Arcade sets, parents and BIOS](https://docs.libretro.com/library/fbneo/) |
-| Sega | [Genesis Plus GX](https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro_core_options.h) |
-| NES | [Mesen](https://github.com/libretro/Mesen/blob/db07fcfce64cb09e95b4c61bff39d94c457eeddb/Libretro/libretro_core_options.h) |
-| Game Boy and Advance | [mGBA](https://github.com/libretro/mgba/blob/1cf9aba08f86ce07e855cb255bfc254c56e24cd8/src/platform/libretro/libretro_core_options.h) · [mGBA color-model selection](https://github.com/libretro/mgba/blob/1cf9aba08f86ce07e855cb255bfc254c56e24cd8/src/platform/libretro/libretro.c#L375-L448) |
-| Super NES | [Snes9x](https://github.com/libretro/snes9x/blob/f79edacc82d318420d463403b02bd7f4c2582566/libretro/libretro_core_options.h) |
-| Nintendo 64 | [Mupen64Plus-Next](https://github.com/libretro/mupen64plus-libretro-nx/blob/8623e490a8773fcb6c10f424cebbdb0ac44e88ea/libretro/libretro_core_options.h) · [Default option prefix](https://github.com/libretro/mupen64plus-libretro-nx/blob/8623e490a8773fcb6c10f424cebbdb0ac44e88ea/custom/mupen64plus-next_common.h#L169-L172) · [tvOS core build](https://github.com/libretro/mupen64plus-libretro-nx/blob/8623e490a8773fcb6c10f424cebbdb0ac44e88ea/Makefile#L480-L501) · [Angrylion frame handling](https://github.com/libretro/mupen64plus-libretro-nx/blob/8623e490a8773fcb6c10f424cebbdb0ac44e88ea/libretro/libretro.c#L1484-L1491) · [Apple JIT fallback](https://github.com/libretro/mupen64plus-libretro-nx/blob/8623e490a8773fcb6c10f424cebbdb0ac44e88ea/libretro/libretro.c#L996-L1016) |
+- Libretro: [RetroArch on Apple TV](https://docs.libretro.com/guides/install-ios/#tvos), [run-ahead](https://docs.libretro.com/guides/runahead/), [FinalBurn Neo](https://docs.libretro.com/library/fbneo/), [Genesis Plus GX](https://docs.libretro.com/library/genesis_plus_gx/)
+- RetroArch 1.22.2 source: [override loading](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c#L4577-L4759), [choice of the options file](https://github.com/libretro/RetroArch/blob/v1.22.2/runloop.c#L1083-L1240), [defaults](https://github.com/libretro/RetroArch/blob/v1.22.2/config.def.h)
+- Core options: [Beetle PCE Fast](https://github.com/libretro/beetle-pce-fast-libretro/blob/2e08e70fdb558ad865b738d48ffab5b03c4716e7/libretro_core_options.h), [Genesis Plus GX](https://github.com/libretro/Genesis-Plus-GX/blob/51348f65738b0c75f4b8b4488fbc67645e3769af/libretro/libretro_core_options.h), [Mesen](https://github.com/libretro/Mesen/blob/db07fcfce64cb09e95b4c61bff39d94c457eeddb/Libretro/libretro_core_options.h), [mGBA](https://github.com/libretro/mgba/blob/1cf9aba08f86ce07e855cb255bfc254c56e24cd8/src/platform/libretro/libretro_core_options.h), [Snes9x](https://github.com/libretro/snes9x/blob/f79edacc82d318420d463403b02bd7f4c2582566/libretro/libretro_core_options.h), [Mupen64Plus-Next](https://github.com/libretro/mupen64plus-libretro-nx/blob/8623e490a8773fcb6c10f424cebbdb0ac44e88ea/libretro/libretro_core_options.h)
 
-MIT © 2026 Ryan Musante. [License](LICENSE)
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 Ryan Musante. RetroArch and its cores have their own licenses. This is an independent project, not affiliated with Apple or Libretro.
