@@ -1,4 +1,4 @@
-# mGBA.opt · GB/GBC/GBA core options · 1 key
+# mGBA.opt · v5.8 · Game Boy, Game Boy Color and Game Boy Advance · core options · 1 option
 
 # === Video ===
 mgba_color_correction = "Auto"

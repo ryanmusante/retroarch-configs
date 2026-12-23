@@ -1,4 +1,4 @@
-# Mupen64Plus-Next.opt · N64 core options · 9 keys · Angrylion + CXD4 software rendering; other RDP plugins require a compatible graphics context
+# Mupen64Plus-Next.opt · v5.8 · Nintendo 64 · core options · 9 options · Angrylion (RDP) and CXD4 (RSP) run in software; other RDP plugins need OpenGL ES or Vulkan
 
 # === CPU ===
 mupen64plus-cpucore = "cached_interpreter"
@@ -10,11 +10,11 @@ mupen64plus-rsp-plugin = "cxd4"
 # === Video ===
 mupen64plus-angrylion-multithread = "2"
 
-# === Input (controller paks) ===
+# === Input (Controller Paks) ===
 mupen64plus-pak1 = "rumble"
 mupen64plus-pak2 = "rumble"
 mupen64plus-pak3 = "rumble"
 mupen64plus-pak4 = "rumble"
 
-# === Frame duplication (also forced on by Angrylion) ===
+# === Frame duplication (always on with Angrylion) ===
 mupen64plus-FrameDuping = "True"

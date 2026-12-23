@@ -1,4 +1,4 @@
-# Mesen.opt · NES core options · 2 keys
+# Mesen.opt · v5.8 · NES and Famicom · core options · 2 options
 
 # === Rendering ===
 mesen_nospritelimit = "enabled"
